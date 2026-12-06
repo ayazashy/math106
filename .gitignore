@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vscode/
+*.log
+
+# Raw source files and root duplicate exports (kept local only)
+/exam_by_lesson_v3.pdf
+/الخطة.pdf
+/د.طارق الفضل.pdf
+/MATH 106 Master Skills Past-Exam Guide-1.pdf
+/MATH 106 Master Skills Complete Guide.pdf
+/MATH 106 Final Exam Priority Study Guide.pdf
+/math_106_*.md
+/*.png
+
+# Explicitly keep downloadable PDFs in public/downloads/
+!public/downloads/*.pdf

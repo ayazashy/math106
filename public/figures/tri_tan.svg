@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 215" width="350" height="193" style="font-family: 'Segoe UI', Arial, sans-serif; background:#ffffff;">
+  <rect x="2" y="2" width="386" height="211" rx="8" fill="#fbfdfe" stroke="#cbd5e0" stroke-width="1.5"/>
+  <text x="195" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5257">Form √(x² + a²): Use x = a tan θ</text>
+  <!-- Right Triangle vertices: A=(55,165) bottom-left, B=(225,165) bottom-right (90 deg), C=(225,55) top-right -->
+  <polygon points="55,165 225,165 225,55" fill="#e6f4f4" fill-opacity="0.65" stroke="#0f5257" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Right-angle square at B=(225,165) -->
+  <polyline points="210,165 210,150 225,150" fill="none" stroke="#0f5257" stroke-width="1.8"/>
+  <!-- Angle theta arc at A=(55,165) -->
+  <path d="M 93 165 A 38 38 0 0 0 86.9 144.3" fill="none" stroke="#b83280" stroke-width="2.2"/>
+  <text x="102" y="156" font-size="14" font-style="italic" font-weight="700" fill="#b83280">θ</text>
+  <!-- Hypotenuse label -->
+  <text x="122" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a202c" transform="rotate(-32.9 122 96)">hyp = √(x² + a²)</text>
+  <!-- Opposite label -->
+  <text x="235" y="114" text-anchor="start" font-size="13.5" font-weight="700" fill="#7b1e3a">opp = x</text>
+  <!-- Adjacent label -->
+  <text x="140" y="184" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b6cb0">adj = a</text>
+  <!-- Bottom rule bar -->
+  <text x="195" y="203" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d3748">tan θ = x/a ,  dx = a sec²θ dθ   |   −π/2 &lt; θ &lt; π/2</text>
+</svg>
