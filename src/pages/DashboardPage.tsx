@@ -6,11 +6,15 @@ import {
   CheckCircle2,
   Download,
   Flame,
+  GitBranch,
+  Minus,
+  Plus,
   AlertTriangle,
   Sparkles,
   StickyNote,
+  Target,
 } from 'lucide-react';
-import type { MathDataset, QuestionData, Scope, SkillData } from '../types';
+import type { DashboardTargetMode, MathDataset, QuestionData, Scope, SkillData } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { MathText } from '../components/MathText';
@@ -21,17 +25,26 @@ interface DashboardPageProps {
   dataset: MathDataset;
   onOpenSkill: (skillId: string, questionId?: string, modeOverride?: 'priority' | 'syllabus') => void;
   onOpenGlobalQueue: (queue: 'bookmarked' | 'hardOrReview') => void;
+  onOpenTree: () => void;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
   dataset,
   onOpenSkill,
   onOpenGlobalQueue,
+  onOpenTree,
 }) => {
-  const { state } = useProgressStore();
+  const { state, setDashboardTarget } = useProgressStore();
   const t = getText(state.settings.lang);
   const isRtl = state.settings.lang === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+
+  const targetMode: DashboardTargetMode = state.settings.dashboardTargetMode ?? 'all';
+  const maxFinals = Math.max(1, dataset.pastFinals.length);
+  const lastX = Math.max(
+    1,
+    Math.min(maxFinals, state.settings.dashboardLastFinalsCount || 8),
+  );
 
   const stats = useMemo(() => {
     const countsByScope: Record<Scope, { total: number; mastered: number }> = {
@@ -39,33 +52,57 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       mid2: { total: 0, mastered: 0 },
       apps: { total: 0, mastered: 0 },
     };
-    let finalTotal = 0;
-    let finalMastered = 0;
+
+    const selectedFinals = dataset.pastFinals.slice(0, lastX);
+    const targetQuestionIdSet = new Set<string>();
+    if (targetMode === 'all') {
+      for (const q of dataset.questions) targetQuestionIdSet.add(q.id);
+    } else if (targetMode === 'finals') {
+      for (const q of dataset.questions) {
+        if (q.isFinal) targetQuestionIdSet.add(q.id);
+      }
+    } else {
+      for (const pf of selectedFinals) {
+        for (const qid of pf.questionIds) targetQuestionIdSet.add(qid);
+      }
+    }
+
+    const rangeLabel =
+      selectedFinals.length > 1
+        ? `${selectedFinals[0].exam.replace('-final', '')} – ${selectedFinals[selectedFinals.length - 1].exam.replace('-final', '')}`
+        : selectedFinals[0]?.exam.replace('-final', '') ?? '';
+
+    let targetTotal = 0;
+    let targetMastered = 0;
     let bookmarkedCount = 0;
     let hardReviewCount = 0;
-    let masteredCount = 0;
 
     const bySection: Record<string, { total: number; mastered: number }> = {};
+    for (const sec of dataset.sections) {
+      bySection[sec.id] = { total: 0, mastered: 0 };
+    }
     const bySkillSolved: Record<string, number> = {};
+    const bySkillTotal: Record<string, number> = {};
 
     for (const q of dataset.questions) {
-      countsByScope[q.scope].total++;
-      if (!bySection[q.section]) bySection[q.section] = { total: 0, mastered: 0 };
-      bySection[q.section].total++;
-
       const prog = state.questionProgress[q.id];
       const st = prog?.status ?? 'unseen';
       if (prog?.bookmarked) bookmarkedCount++;
       if (st === 'hard' || st === 'review') hardReviewCount++;
+
+      if (!targetQuestionIdSet.has(q.id)) continue;
+
+      targetTotal++;
+      countsByScope[q.scope].total++;
+      if (!bySection[q.section]) bySection[q.section] = { total: 0, mastered: 0 };
+      bySection[q.section].total++;
+      bySkillTotal[q.skillId] = (bySkillTotal[q.skillId] ?? 0) + 1;
+
       if (st === 'mastered') {
-        masteredCount++;
+        targetMastered++;
         countsByScope[q.scope].mastered++;
         bySection[q.section].mastered++;
         bySkillSolved[q.skillId] = (bySkillSolved[q.skillId] ?? 0) + 1;
-      }
-      if (q.isFinal) {
-        finalTotal++;
-        if (st === 'mastered') finalMastered++;
       }
     }
 
@@ -78,7 +115,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       rankedFinals.find(
         (s) =>
           state.skillStatus[s.id] !== 'mastered' &&
-          (bySkillSolved[s.id] ?? 0) < s.allCount,
+          (bySkillSolved[s.id] ?? 0) < (bySkillTotal[s.id] || s.allCount),
       ) ?? rankedFinals[0];
 
     const lastSkill = state.lastVisited.skillId
@@ -95,21 +132,37 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
     return {
       countsByScope,
-      finalTotal,
-      finalMastered,
+      targetTotal,
+      targetMastered,
+      rangeLabel,
       bookmarkedCount,
       hardReviewCount,
-      masteredCount,
       notesCount,
       bySection,
       bySkillSolved,
+      bySkillTotal,
       recommendedSkill,
       lastSkill,
       lastQuestion,
     };
-  }, [dataset, state.questionProgress, state.skillStatus, state.skillNotes, state.lastVisited]);
+  }, [
+    dataset,
+    lastX,
+    state.questionProgress,
+    state.skillStatus,
+    state.skillNotes,
+    state.lastVisited,
+    targetMode,
+  ]);
 
   const pct = (done: number, tot: number) => (tot > 0 ? Math.round((100 * done) / tot) : 0);
+
+  const primaryCardTitle =
+    targetMode === 'all'
+      ? t.dashboard.targetAllCardTitle
+      : targetMode === 'finals'
+        ? t.dashboard.targetFinalsCardTitle
+        : `${t.dashboard.targetLastXCardPrefix} ${lastX} ${t.dashboard.targetFinalsUnit}`;
 
   return (
     <div className="space-y-5">
@@ -149,6 +202,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 {t.dashboard.startRecommended}: <span dir="ltr">{stats.recommendedSkill.id}</span>
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={onOpenTree}
+              className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-white shadow hover:bg-white/20"
+            >
+              <GitBranch className="h-4 w-4" />
+              <span>{t.dashboard.openTreeBtn}</span>
+            </button>
           </div>
         </div>
 
@@ -161,13 +223,133 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         </div>
       </section>
 
+      {/* Target Progress Scope Selector */}
+      <section
+        id="dashboard-target-bar"
+        className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-teal-800 dark:text-teal-300">
+              <Target className="h-4 w-4 shrink-0" />
+              <span>{t.dashboard.targetBarLabel}:</span>
+            </div>
+            <span
+              dir="ltr"
+              className="rounded-lg bg-teal-50 px-2 py-0.5 font-mono text-xs font-bold text-teal-900 dark:bg-teal-950/60 dark:text-teal-200"
+            >
+              {stats.targetTotal} {t.dashboard.targetQuestionsUnit}
+            </span>
+            {targetMode === 'last_x_finals' && stats.rangeLabel && (
+              <span
+                dir="ltr"
+                className="rounded-lg bg-rose-50 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
+              >
+                {stats.rangeLabel}
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
+              {(
+                [
+                  ['all', t.dashboard.targetAll],
+                  ['finals', t.dashboard.targetFinals],
+                  ['last_x_finals', t.dashboard.targetLastX],
+                ] as const
+              ).map(([mKey, mLabel]) => {
+                const active = targetMode === mKey;
+                return (
+                  <button
+                    key={mKey}
+                    type="button"
+                    data-dashboard-target={mKey}
+                    onClick={() => setDashboardTarget(mKey)}
+                    className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
+                      active
+                        ? 'bg-teal-800 text-white shadow-sm'
+                        : 'text-slate-700 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {mLabel}
+                  </button>
+                );
+              })}
+            </div>
+
+            {targetMode === 'last_x_finals' && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <div className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50/70 p-1 dark:border-rose-900/60 dark:bg-rose-950/30">
+                  {[3, 5, 8, 10, 15]
+                    .filter((n) => n <= maxFinals)
+                    .map((n) => {
+                      const active = lastX === n;
+                      return (
+                        <button
+                          key={n}
+                          type="button"
+                          data-last-finals-preset={n}
+                          onClick={() => setDashboardTarget('last_x_finals', n)}
+                          className={`rounded-lg px-2 py-1 font-mono text-xs font-bold transition ${
+                            active
+                              ? 'bg-rose-700 text-white shadow-sm'
+                              : 'text-rose-900 hover:bg-white dark:text-rose-200 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          {n}
+                        </button>
+                      );
+                    })}
+                </div>
+
+                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                  <button
+                    type="button"
+                    aria-label="Decrease finals"
+                    onClick={() => setDashboardTarget('last_x_finals', Math.max(1, lastX - 1))}
+                    className="rounded-lg p-1 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-700"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <input
+                    type="number"
+                    min={1}
+                    max={maxFinals}
+                    data-last-finals-input="true"
+                    value={lastX}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10);
+                      if (!Number.isNaN(val)) {
+                        setDashboardTarget('last_x_finals', val);
+                      }
+                    }}
+                    className="w-11 bg-transparent text-center font-mono text-xs font-bold text-slate-900 focus:outline-none dark:text-white"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Increase finals"
+                    onClick={() =>
+                      setDashboardTarget('last_x_finals', Math.min(maxFinals, lastX + 1))
+                    }
+                    className="rounded-lg p-1 text-slate-700 hover:bg-white dark:text-slate-200 dark:hover:bg-slate-700"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* 4 Readiness Progress Cards */}
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
-            label: t.dashboard.finalWeighted,
-            done: stats.finalMastered,
-            tot: stats.finalTotal,
+            label: primaryCardTitle,
+            done: stats.targetMastered,
+            tot: stats.targetTotal,
             barCls: 'bg-rose-700',
             textCls: 'text-rose-800 dark:text-rose-300',
           },
@@ -280,8 +462,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               {t.dashboard.masteredQs}
             </div>
             <div className="text-xl font-bold text-slate-900 dark:text-white">
-              {stats.masteredCount}{' '}
-              <span className="text-xs font-normal text-slate-400">/ {dataset.meta.totalQuestions}</span>
+              {stats.targetMastered}{' '}
+              <span className="text-xs font-normal text-slate-400">/ {stats.targetTotal}</span>
             </div>
           </div>
         </div>
@@ -343,6 +525,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <FinalPriorityTables
         dataset={dataset}
         bySkillSolved={stats.bySkillSolved}
+        bySkillTotal={stats.bySkillTotal}
         onOpenSkill={onOpenSkill}
       />
 
@@ -392,9 +575,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 <div className="mt-2.5">
                   <div className="mb-1 flex items-center justify-between text-[11px] text-slate-500">
                     <span dir="ltr">{sec.booklet}</span>
-                    <span dir="ltr" className="font-mono font-semibold">
-                      {st.mastered}/{st.total} ({p}%)
-                    </span>
+                    {st.total > 0 ? (
+                      <span dir="ltr" className="font-mono font-semibold">
+                        {st.mastered}/{st.total} ({p}%)
+                      </span>
+                    ) : (
+                      <span className="text-[10px] text-slate-400">
+                        {t.dashboard.noSectionQsInTarget}
+                      </span>
+                    )}
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div className="h-full bg-teal-700 transition-all" style={{ width: `${p}%` }} />

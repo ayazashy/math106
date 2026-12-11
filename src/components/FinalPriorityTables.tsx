@@ -8,6 +8,7 @@ import { MathText } from './MathText';
 interface FinalPriorityTablesProps {
   dataset: MathDataset;
   bySkillSolved: Record<string, number>;
+  bySkillTotal?: Record<string, number>;
   onOpenSkill: (skillId: string, questionId?: string, modeOverride?: 'priority' | 'syllabus') => void;
 }
 
@@ -16,6 +17,7 @@ type TierFilter = 'all_final' | 1 | 2 | 3 | 4 | 0;
 export const FinalPriorityTables: React.FC<FinalPriorityTablesProps> = ({
   dataset,
   bySkillSolved,
+  bySkillTotal,
   onOpenSkill,
 }) => {
   const { state } = useProgressStore();
@@ -309,6 +311,7 @@ export const FinalPriorityTables: React.FC<FinalPriorityTablesProps> = ({
             <tbody>
               {rankedRows.map((sk) => {
                 const solved = bySkillSolved[sk.id] ?? 0;
+                const targetTot = bySkillTotal ? (bySkillTotal[sk.id] ?? 0) : sk.allCount;
                 return (
                   <tr
                     key={sk.id}
@@ -343,7 +346,7 @@ export const FinalPriorityTables: React.FC<FinalPriorityTablesProps> = ({
                       <span className="text-slate-500">({sk.distinctRecent}/8)</span>
                     </td>
                     <td dir="ltr" className="px-2 py-2 text-center whitespace-nowrap font-mono text-emerald-700 dark:text-emerald-300">
-                      {solved}/{sk.allCount}
+                      {targetTot > 0 ? `${solved}/${targetTot}` : '—'}
                     </td>
                     <td className="px-2 py-2 text-center">
                       <button

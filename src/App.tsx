@@ -9,6 +9,7 @@ import { BackupModal } from './components/BackupModal';
 import { Footer } from './components/Footer';
 import { DashboardPage } from './pages/DashboardPage';
 import { StudyPage } from './pages/StudyPage';
+import { IntegrationTreePage } from './pages/IntegrationTreePage';
 import { PlanPage } from './pages/PlanPage';
 import { ExamsPage } from './pages/ExamsPage';
 
@@ -83,6 +84,7 @@ const AppInner: React.FC<{ dataset: MathDataset }> = ({ dataset }) => {
             dataset={dataset}
             onOpenSkill={handleOpenSkill}
             onOpenGlobalQueue={handleOpenQueue}
+            onOpenTree={() => setActiveTab('tree')}
           />
         )}
         {activeTab === 'study' && (
@@ -97,6 +99,9 @@ const AppInner: React.FC<{ dataset: MathDataset }> = ({ dataset }) => {
             onClearGlobalQueue={() => setGlobalQueueMode(null)}
             focusQuestionId={focusQuestionId}
           />
+        )}
+        {activeTab === 'tree' && (
+          <IntegrationTreePage dataset={dataset} onOpenSkill={(sid) => handleOpenSkill(sid)} />
         )}
         {activeTab === 'plan' && (
           <PlanPage dataset={dataset} onOpenSkill={(sid) => handleOpenSkill(sid)} />

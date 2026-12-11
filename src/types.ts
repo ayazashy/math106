@@ -5,7 +5,8 @@ export type FontScale = 'normal' | 'large' | 'xl';
 export type QuestionStatus = 'unseen' | 'mastered' | 'review' | 'hard';
 export type SkillStatus = 'not_started' | 'in_progress' | 'mastered';
 export type StudyMode = 'priority' | 'syllabus';
-export type ActiveTab = 'dashboard' | 'study' | 'plan' | 'exams';
+export type ActiveTab = 'dashboard' | 'study' | 'tree' | 'plan' | 'exams';
+export type DashboardTargetMode = 'all' | 'finals' | 'last_x_finals';
 
 export interface McqOption {
   key: 'a' | 'b' | 'c' | 'd';
@@ -149,6 +150,8 @@ export interface ProgressState {
     theme: ThemeMode;
     fontSize: FontScale;
     studyMode: StudyMode;
+    dashboardTargetMode: DashboardTargetMode;
+    dashboardLastFinalsCount: number;
   };
   lastVisited: {
     skillId: string | null;

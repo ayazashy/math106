@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import type {
   AutoPlan,
   CustomStudyList,
+  DashboardTargetMode,
   ExamAttempt,
   FontScale,
   Lang,
@@ -23,6 +24,8 @@ export function createInitialProgressState(): ProgressState {
       theme: 'light',
       fontSize: 'normal',
       studyMode: 'priority',
+      dashboardTargetMode: 'all',
+      dashboardLastFinalsCount: 8,
     },
     lastVisited: {
       skillId: null,
@@ -159,6 +162,7 @@ interface ProgressContextValue {
   setTheme: (theme: ThemeMode) => void;
   setFontSize: (fontSize: FontScale) => void;
   setStudyMode: (mode: StudyMode) => void;
+  setDashboardTarget: (mode: DashboardTargetMode, lastFinalsCount?: number) => void;
   setLastVisited: (skillId: string | null, questionId?: string | null) => void;
   setQuestionStatus: (questionId: string, status: QuestionStatus) => void;
   toggleBookmark: (questionId: string) => void;
@@ -218,6 +222,23 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setStudyMode = useCallback((studyMode: StudyMode) => {
     setState((s) => ({ ...s, settings: { ...s.settings, studyMode } }));
   }, []);
+
+  const setDashboardTarget = useCallback(
+    (dashboardTargetMode: DashboardTargetMode, lastFinalsCount?: number) => {
+      setState((s) => ({
+        ...s,
+        settings: {
+          ...s.settings,
+          dashboardTargetMode,
+          dashboardLastFinalsCount:
+            typeof lastFinalsCount === 'number' && !Number.isNaN(lastFinalsCount)
+              ? Math.max(1, Math.min(21, Math.round(lastFinalsCount)))
+              : s.settings.dashboardLastFinalsCount,
+        },
+      }));
+    },
+    [],
+  );
 
   const setLastVisited = useCallback((skillId: string | null, questionId: string | null = null) => {
     setState((s) => {
@@ -493,6 +514,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setTheme,
         setFontSize,
         setStudyMode,
+        setDashboardTarget,
         setLastVisited,
         setQuestionStatus,
         toggleBookmark,

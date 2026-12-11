@@ -3,6 +3,7 @@ import {
   BookOpen,
   BookOpenCheck,
   CalendarCheck2,
+  GitBranch,
   GraduationCap,
   LayoutDashboard,
   X,
@@ -32,6 +33,7 @@ export const NavShell: React.FC<NavShellProps> = ({
   const items: { id: ActiveTab; label: string; icon: React.ReactNode }[] = [
     { id: 'dashboard', label: t.nav.dashboard, icon: <LayoutDashboard className="h-5 w-5" /> },
     { id: 'study', label: t.nav.study, icon: <BookOpenCheck className="h-5 w-5" /> },
+    { id: 'tree', label: t.nav.tree, icon: <GitBranch className="h-5 w-5" /> },
     { id: 'plan', label: t.nav.plan, icon: <CalendarCheck2 className="h-5 w-5" /> },
     { id: 'exams', label: t.nav.exams, icon: <GraduationCap className="h-5 w-5" /> },
   ];
@@ -106,7 +108,7 @@ export const NavShell: React.FC<NavShellProps> = ({
       <main className="min-w-0 flex-1 px-3 py-4 pb-6 md:px-0 md:py-0 md:pb-8">{children}</main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:hidden">
+      <nav className="fixed bottom-0 inset-x-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:hidden">
         {items.map((item) => {
           const active = activeTab === item.id;
           return (
@@ -114,7 +116,7 @@ export const NavShell: React.FC<NavShellProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`flex flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition ${
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold transition ${
                 active ? 'text-teal-700 dark:text-teal-400' : 'text-slate-500 dark:text-slate-400'
               }`}
             >

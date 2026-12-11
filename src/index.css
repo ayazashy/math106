@@ -36,3 +36,28 @@
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+.tree-canvas-grid {
+  background-color: #f8fafc;
+  background-image: radial-gradient(circle, rgba(15, 118, 110, 0.16) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.dark .tree-canvas-grid {
+  background-color: #090e1a;
+  background-image: radial-gradient(circle, rgba(45, 212, 191, 0.14) 1.25px, transparent 1.25px);
+}
+
+@keyframes treeEdgeFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tree-edge-flow {
+  stroke-dasharray: 6 6;
+  animation: treeEdgeFlow 1s linear infinite;
+}
