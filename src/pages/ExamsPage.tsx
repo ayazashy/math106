@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Award, Clock, FileText, Play, Search, Shuffle, X } from 'lucide-react';
+import { Award, Clock, ExternalLink, FileText, Play, PlayCircle, Search, Shuffle, X } from 'lucide-react';
 import type { MathDataset, QuestionData } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { DisplayFormula, MathText } from '../components/MathText';
 import { QuestionCard } from '../components/QuestionCard';
+import { useSavedWhiteboardIds } from '../utils/whiteboardStore';
 
 interface ExamsPageProps {
   dataset: MathDataset;
@@ -46,6 +47,7 @@ export const ExamsPage: React.FC<ExamsPageProps> = ({ dataset, onOpenSkill }) =>
 
   // Formula sheet filter
   const [formulaSearch, setFormulaSearch] = useState('');
+  const savedBoardIds = useSavedWhiteboardIds();
 
   useEffect(() => {
     if (!activeSession) return;
@@ -178,6 +180,7 @@ export const ExamsPage: React.FC<ExamsPageProps> = ({ dataset, onOpenSkill }) =>
               indexLabel={`#${idx + 1}`}
               skillTitle={skillById.get(q.skillId)?.title}
               hideSkillBadge={true}
+              hasSavedBoard={savedBoardIds.has(q.id)}
               onOpenSkill={onOpenSkill}
             />
           ))}
@@ -387,13 +390,29 @@ export const ExamsPage: React.FC<ExamsPageProps> = ({ dataset, onOpenSkill }) =>
                           </span>
                           <MathText text={sk.title} />
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => onOpenSkill(sk.id)}
-                          className="shrink-0 text-[11px] font-bold text-teal-700 underline dark:text-teal-400"
-                        >
-                          {t.plan.openSkill}
-                        </button>
+                        <div className="flex shrink-0 items-center gap-2">
+                          {sk.videoUrl && (
+                            <a
+                              href={sk.videoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-formula-video={sk.id}
+                              title={`${sk.videoTitle ?? ''} - The Organic Chemistry Tutor`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/70 px-2 py-0.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                            >
+                              <PlayCircle className="h-3 w-3 shrink-0" />
+                              <span>{t.study.videoWatchShort}</span>
+                              <ExternalLink className="h-2.5 w-2.5 shrink-0" />
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onOpenSkill(sk.id)}
+                            className="shrink-0 text-[11px] font-bold text-teal-700 underline dark:text-teal-400"
+                          >
+                            {t.plan.openSkill}
+                          </button>
+                        </div>
                       </div>
                       <div className="space-y-1.5">
                         {sk.formulas.map((f, idx) => (

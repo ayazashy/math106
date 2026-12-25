@@ -3,9 +3,11 @@ import {
   AlertTriangle,
   BookOpen,
   CheckSquare,
+  ExternalLink,
   Filter,
   ListTree,
   Menu,
+  PlayCircle,
   X,
 } from 'lucide-react';
 import type { MathDataset, Scope, SkillData, SkillStatus } from '../types';
@@ -13,6 +15,7 @@ import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { DisplayFormula, MathText } from '../components/MathText';
 import { QuestionCard } from '../components/QuestionCard';
+import { useSavedWhiteboardIds } from '../utils/whiteboardStore';
 
 type QFilter = 'all' | 'finalOnly' | 'recentOnly' | 'unsolved' | 'bookmarked' | 'hardOrReview';
 
@@ -47,6 +50,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   const [qFilter, setQFilter] = useState<QFilter>('all');
   const [skillTab, setSkillTab] = useState<'formulas' | 'tariq' | 'notes'>('formulas');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const savedBoardIds = useSavedWhiteboardIds();
 
   const studyMode = state.settings.studyMode;
 
@@ -371,6 +375,48 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 block
                 className="mt-2 text-lg font-bold text-slate-900 dark:text-white"
               />
+
+              {activeSkill.videoUrl && (
+                <a
+                  href={activeSkill.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-skill-video={activeSkill.id}
+                  className="mt-3 flex flex-col gap-2 rounded-xl border border-rose-200/80 bg-white/95 px-3 py-2 text-xs shadow-sm transition hover:border-rose-400 hover:bg-rose-50/40 dark:border-rose-900/60 dark:bg-slate-900/90 dark:hover:border-rose-700 dark:hover:bg-rose-950/30 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white sm:mt-0">
+                      <PlayCircle className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-bold text-rose-700 dark:text-rose-400">
+                          The Organic Chemistry Tutor
+                        </span>
+                        {activeSkill.videoMatchType && (
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {activeSkill.videoMatchType === 'exact'
+                              ? t.study.videoMatchExact
+                              : t.study.videoMatchTopic}
+                          </span>
+                        )}
+                      </div>
+                      {activeSkill.videoTitle && (
+                        <div
+                          dir="ltr"
+                          className="math-ltr break-words font-medium text-slate-800 dark:text-slate-200"
+                        >
+                          {activeSkill.videoTitle}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center self-start gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 sm:self-auto">
+                    <span>{t.study.videoWatchBtn}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </span>
+                </a>
+              )}
             </div>
 
             {/* Skill Sub-Tabs */}
@@ -591,6 +637,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 indexLabel={`Q${idx + 1}`}
                 skillTitle={dataset.skills.find((s) => s.id === q.skillId)?.title}
                 hideSkillBadge={Boolean(globalQueueMode)}
+                hasSavedBoard={savedBoardIds.has(q.id)}
                 onOpenSkill={(sid) => {
                   onClearGlobalQueue();
                   onSelectSkill(sid);

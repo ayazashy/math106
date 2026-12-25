@@ -12,6 +12,7 @@ import {
   Lightbulb,
   Link2,
   Play,
+  PlayCircle,
   RotateCcw,
   Sparkles,
   Table2,
@@ -414,22 +415,35 @@ export const IntegrationTreePage: React.FC<IntegrationTreePageProps> = ({
               {node.skillIds.map((sid) => {
                 const sk = skillById.get(sid);
                 return (
-                  <button
-                    key={sid}
-                    type="button"
-                    onClick={() => onOpenSkill(sid)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-teal-800 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-900"
-                  >
-                    <BookOpenCheck className="h-3.5 w-3.5 shrink-0" />
-                    <span dir="ltr" className="font-mono">
-                      {sid}
-                    </span>
-                    {sk && (
-                      <span dir="ltr" className="math-ltr hidden max-w-[220px] truncate opacity-90 sm:inline">
-                        · <MathText text={sk.title} />
+                  <div key={sid} className="inline-flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onOpenSkill(sid)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-800 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-900"
+                    >
+                      <BookOpenCheck className="h-3.5 w-3.5 shrink-0" />
+                      <span dir="ltr" className="font-mono">
+                        {sid}
                       </span>
+                      {sk && (
+                        <span dir="ltr" className="math-ltr hidden max-w-[220px] truncate opacity-90 sm:inline">
+                          · <MathText text={sk.title} />
+                        </span>
+                      )}
+                    </button>
+                    {sk?.videoUrl && (
+                      <a
+                        href={sk.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${sk.videoTitle ?? sid} - The Organic Chemistry Tutor`}
+                        title={`${sk.videoTitle ?? sid} - The Organic Chemistry Tutor`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 transition hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                      >
+                        <PlayCircle className="h-4 w-4" />
+                      </a>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </div>

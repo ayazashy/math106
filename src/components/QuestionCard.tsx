@@ -9,18 +9,23 @@ import {
   HelpCircle,
   Image as ImageIcon,
   Lightbulb,
+  PenTool,
   StickyNote,
 } from 'lucide-react';
 import type { QuestionData, QuestionStatus } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { MathText } from './MathText';
+import { QuestionWhiteboard } from './QuestionWhiteboard';
 
 interface QuestionCardProps {
   question: QuestionData;
   indexLabel?: string;
   skillTitle?: string;
   hideSkillBadge?: boolean;
+  hasSavedBoard?: boolean;
+  whiteboardOpen?: boolean;
+  onToggleWhiteboard?: () => void;
   onRevealSkill?: () => void;
   onOpenSkill?: (skillId: string) => void;
 }
@@ -30,10 +35,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   indexLabel,
   skillTitle,
   hideSkillBadge = false,
+  hasSavedBoard = false,
+  whiteboardOpen,
+  onToggleWhiteboard,
   onOpenSkill,
 }) => {
   const { state, setQuestionStatus, toggleBookmark, setQuestionNote } = useProgressStore();
   const t = getText(state.settings.lang);
+  const wb = t.whiteboard;
 
   const prog = state.questionProgress[question.id];
   const status: QuestionStatus = prog?.status ?? 'unseen';
@@ -45,7 +54,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const [showFigure, setShowFigure] = useState(false);
   const [selectedMcq, setSelectedMcq] = useState<string | null>(null);
   const [showNoteBox, setShowNoteBox] = useState(false);
+  const [localBoardOpen, setLocalBoardOpen] = useState(false);
   const [skillExposed, setSkillExposed] = useState(!hideSkillBadge);
+
+  const isBoardOpen = whiteboardOpen !== undefined ? whiteboardOpen : localBoardOpen;
+  const handleToggleBoard = onToggleWhiteboard ?? (() => setLocalBoardOpen((v) => !v));
 
   const allShown = revealedCount >= totalSteps;
 
@@ -65,7 +78,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         ? t.study.rateReview
         : status === 'hard'
           ? t.study.rateHard
-          : '—';
+          : '-';
 
   return (
     <article
@@ -106,6 +119,27 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            data-wb-toggle={question.id}
+            onClick={handleToggleBoard}
+            title={wb.toggle}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
+              isBoardOpen
+                ? 'border-teal-700 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/40 dark:text-teal-300'
+                : 'border-slate-200 text-slate-600 hover:border-teal-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+            }`}
+          >
+            <PenTool className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{wb.toggle}</span>
+            {hasSavedBoard && (
+              <span
+                data-wb-saved-dot={question.id}
+                title={wb.savedBadge}
+                className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+              />
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setShowNoteBox((v) => !v)}
@@ -243,6 +277,51 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               />
             </div>
           )}
+        </div>
+      )}
+
+      {/* Per-Question Interactive Whiteboard */}
+      {isBoardOpen && (
+        <div className="mt-3">
+          <QuestionWhiteboard
+            questionId={question.id}
+            lang={state.settings.lang}
+            theme={state.settings.theme}
+            titleLabel={`${question.booklet} (${question.exam})`}
+            promptPreview={
+              <div dir="ltr" className="math-ltr space-y-2">
+                {question.mcq ? (
+                  <>
+                    <MathText text={question.mcq.stem} block className="text-xs font-medium" />
+                    <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                      {question.mcq.options.map((opt) => (
+                        <div
+                          key={opt.key}
+                          className="flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] dark:border-slate-700 dark:bg-slate-800/60"
+                        >
+                          <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
+                            {opt.key})
+                          </span>
+                          <MathText text={opt.text} />
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <MathText text={question.problem} block className="text-xs font-medium" />
+                )}
+                {question.figure && (
+                  <img
+                    src={`${import.meta.env.BASE_URL}figures/${question.figure}`}
+                    alt={`Figure for ${question.booklet}`}
+                    className="max-h-28 w-auto rounded border border-slate-200 bg-white p-1 object-contain"
+                  />
+                )}
+              </div>
+            }
+            defaultHeight={360}
+            onClose={handleToggleBoard}
+          />
         </div>
       )}
 

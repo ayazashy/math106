@@ -466,7 +466,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=o75AqTInKDU",
+      "videoTitle": "Indefinite Integral - Basic Integration Rules, Problems, Formulas, Trig Functions, Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.1.2",
@@ -494,7 +497,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=H5tD_NtPDuU",
+      "videoTitle": "Finding Particular Solutions of Differential Equations Given Initial Conditions",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.2.1",
@@ -522,7 +528,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 22
+      "finalRank": 22,
+      "videoUrl": "https://www.youtube.com/watch?v=sdYdnpYn-1o",
+      "videoTitle": "How To Integrate Using U-Substitution",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.2.2",
@@ -550,7 +559,10 @@
       "recentCount": 3,
       "distinctRecent": 3,
       "finalTier": 2,
-      "finalRank": 23
+      "finalRank": 23,
+      "videoUrl": "https://www.youtube.com/watch?v=gthCxSrFdds",
+      "videoTitle": "Integral of x/sqrt(x+1)",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.3.1",
@@ -579,7 +591,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=XJkIaw2e1Pw",
+      "videoTitle": "Summation Formulas and Sigma Notation - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.3.2",
@@ -607,7 +622,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 68
+      "finalRank": 68,
+      "videoUrl": "https://www.youtube.com/watch?v=XJkIaw2e1Pw",
+      "videoTitle": "Summation Formulas and Sigma Notation - Calculus",
+      "videoMatchType": "topic"
     },
     {
       "id": "4.3.3",
@@ -635,7 +653,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 69
+      "finalRank": 69,
+      "videoUrl": "https://www.youtube.com/watch?v=ctEpKZyxqFU",
+      "videoTitle": "Finding The Area Using The Limit Definition & Sigma Notation",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.4.1",
@@ -663,7 +684,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=AkUa9Fkz2rw",
+      "videoTitle": "Riemann Sums - Midpoint, Left & Right Endpoints, Area, Definite Integral, Sigma Notation, Calculus",
+      "videoMatchType": "topic"
     },
     {
       "id": "4.4.2",
@@ -691,7 +715,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 63
+      "finalRank": 63,
+      "videoUrl": "https://www.youtube.com/watch?v=YTKQswb60Pw",
+      "videoTitle": "Riemann Sums - Left Endpoints and Right Endpoints",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.4.3",
@@ -719,7 +746,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 3,
-      "finalRank": 37
+      "finalRank": 37,
+      "videoUrl": "https://www.youtube.com/watch?v=AkUa9Fkz2rw",
+      "videoTitle": "Riemann Sums - Midpoint, Left & Right Endpoints, Area, Definite Integral, Sigma Notation, Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.5.1",
@@ -747,7 +777,10 @@
       "recentCount": 5,
       "distinctRecent": 5,
       "finalTier": 1,
-      "finalRank": 4
+      "finalRank": 4,
+      "videoUrl": "https://www.youtube.com/watch?v=bLeglo-c5Tw",
+      "videoTitle": "Mean Value Theorem For Integrals",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.5.2",
@@ -775,7 +808,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=X2OYT2vByPQ",
+      "videoTitle": "Integral of absolute value of x or abs(x)",
+      "videoMatchType": "topic"
     },
     {
       "id": "4.5.3",
@@ -803,7 +839,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 70
+      "finalRank": 70,
+      "videoUrl": "https://www.youtube.com/watch?v=MB1xDNKimNc",
+      "videoTitle": "Average Value of a Function Over an Interval - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.6.1",
@@ -831,7 +870,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 43
+      "finalRank": 43,
+      "videoUrl": "https://www.youtube.com/watch?v=aeB5BWY0RlE",
+      "videoTitle": "Fundamental Theorem of Calculus Part 1",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.6.2",
@@ -859,7 +901,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 44
+      "finalRank": 44,
+      "videoUrl": "https://www.youtube.com/watch?v=e0E8Is_G_p4",
+      "videoTitle": "Fundamental Thereom of Calculus Explained - Part 1 & 2 Examples - Definite Integral",
+      "videoMatchType": "topic"
     },
     {
       "id": "4.6.3",
@@ -887,7 +932,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 4,
-      "finalRank": 64
+      "finalRank": 64,
+      "videoUrl": "https://www.youtube.com/watch?v=e0E8Is_G_p4",
+      "videoTitle": "Fundamental Thereom of Calculus Explained - Part 1 & 2 Examples - Definite Integral",
+      "videoMatchType": "topic"
     },
     {
       "id": "4.6.4",
@@ -915,7 +963,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=ns8N1UuXl4w",
+      "videoTitle": "Fundamental Theorem of Calculus Part 2",
+      "videoMatchType": "topic"
     },
     {
       "id": "4.7.1",
@@ -943,7 +994,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 54
+      "finalRank": 54,
+      "videoUrl": "https://www.youtube.com/watch?v=Rn9Gr52zhrY",
+      "videoTitle": "Trapezoidal Rule",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.7.2",
@@ -971,7 +1025,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 55
+      "finalRank": 55,
+      "videoUrl": "https://www.youtube.com/watch?v=7EqRRuh-5Lk",
+      "videoTitle": "Simpson's Rule & Numerical Integration",
+      "videoMatchType": "exact"
     },
     {
       "id": "4.7.3",
@@ -999,7 +1056,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=aY6Y66cc4rE",
+      "videoTitle": "Numerical Integration - Trapezoidal Rule & Simpson's Rule",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.2.1",
@@ -1027,7 +1087,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=fnhFneOz6n8",
+      "videoTitle": "Solving Logarithmic Equations",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.2.2",
@@ -1055,7 +1118,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 72
+      "finalRank": 72,
+      "videoUrl": "https://www.youtube.com/watch?v=C2kbaQeb_FM",
+      "videoTitle": "Logarithmic Differentiation Formula - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.5.1",
@@ -1083,7 +1149,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 57
+      "finalRank": 57,
+      "videoUrl": "https://www.youtube.com/watch?v=zmnh448y_ZU",
+      "videoTitle": "Derivatives of Exponential Functions & Logarithmic Differentiation Calculus  lnx, e^2x, x^x, x^sinx",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.5.2",
@@ -1111,7 +1180,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 58
+      "finalRank": 58,
+      "videoUrl": "https://www.youtube.com/watch?v=yg_497u6JnA",
+      "videoTitle": "Derivatives of Exponential Functions",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.4.1",
@@ -1139,7 +1211,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 33
+      "finalRank": 33,
+      "videoUrl": "https://www.youtube.com/watch?v=4yJmhZBB40w",
+      "videoTitle": "Integration of Rational Functions into Logarithms By Substitution & Long Division",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.4.2",
@@ -1167,7 +1242,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=4oqOz2Q_zPQ",
+      "videoTitle": "Integral of lnx/x",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.3.1",
@@ -1195,7 +1273,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 73
+      "finalRank": 73,
+      "videoUrl": "https://www.youtube.com/watch?v=D9dqdbCgJQM",
+      "videoTitle": "Integrating Exponential Functions By Substitution - Antiderivatives - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.3.2",
@@ -1223,7 +1304,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 74
+      "finalRank": 74,
+      "videoUrl": "https://www.youtube.com/watch?v=D9dqdbCgJQM",
+      "videoTitle": "Integrating Exponential Functions By Substitution - Antiderivatives - Calculus",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.5.3",
@@ -1251,7 +1335,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 2,
-      "finalRank": 34
+      "finalRank": 34,
+      "videoUrl": "https://www.youtube.com/watch?v=RZQU234xPFw",
+      "videoTitle": "Indefinite Integral of Exponential Functions | Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.7.1",
@@ -1279,7 +1366,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=nrVpBz4zep0",
+      "videoTitle": "Derivatives of inverse trigonometric functions sin-1(2x), cos-1 (x^2), tan-1 (x/2) sec-1 (1+x^2)",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.7.2",
@@ -1307,7 +1397,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 3,
-      "finalRank": 39
+      "finalRank": 39,
+      "videoUrl": "https://www.youtube.com/watch?v=9AvyXgfNN9E",
+      "videoTitle": "Integral of 1/sqrt(1-x^2)",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.7.3",
@@ -1335,7 +1428,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 2,
-      "finalRank": 24
+      "finalRank": 24,
+      "videoUrl": "https://www.youtube.com/watch?v=b7kePAuqU3I",
+      "videoTitle": "Integral of 1/(1+x^2)",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.7.4",
@@ -1363,7 +1459,10 @@
       "recentCount": 3,
       "distinctRecent": 3,
       "finalTier": 1,
-      "finalRank": 6
+      "finalRank": 6,
+      "videoUrl": "https://www.youtube.com/watch?v=SZ3xj1UIrWc",
+      "videoTitle": "Indefinite Integral of Inverse Trig Functions - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.7.5",
@@ -1391,7 +1490,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 59
+      "finalRank": 59,
+      "videoUrl": "https://www.youtube.com/watch?v=AE-0gXXx_j0",
+      "videoTitle": "Integration into Inverse trigonometric functions using Substitution",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.7.6",
@@ -1419,7 +1521,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 46
+      "finalRank": 46,
+      "videoUrl": "https://www.youtube.com/watch?v=vQerALNpNfo",
+      "videoTitle": "Integration of Rational Functions By Completing The Square - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.7.7",
@@ -1447,7 +1552,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 1,
-      "finalRank": 17
+      "finalRank": 17,
+      "videoUrl": "https://www.youtube.com/watch?v=vQerALNpNfo",
+      "videoTitle": "Integration of Rational Functions By Completing The Square - Calculus",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.7.8",
@@ -1475,7 +1583,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=AE-0gXXx_j0",
+      "videoTitle": "Integration into Inverse trigonometric functions using Substitution",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.8.1",
@@ -1503,7 +1614,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=NQGiOuohNqI",
+      "videoTitle": "Derivatives of Inverse Hyperbolic Functions",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.8.2",
@@ -1531,7 +1645,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 27
+      "finalRank": 27,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.8.3",
@@ -1559,7 +1676,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 4,
-      "finalRank": 65
+      "finalRank": 65,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.8.4",
@@ -1587,7 +1707,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 28
+      "finalRank": 28,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.8.5",
@@ -1615,7 +1738,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.8.6",
@@ -1643,7 +1769,10 @@
       "recentCount": 3,
       "distinctRecent": 3,
       "finalTier": 1,
-      "finalRank": 11
+      "finalRank": 11,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.8.7",
@@ -1671,7 +1800,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.8.8",
@@ -1699,7 +1831,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 75
+      "finalRank": 75,
+      "videoUrl": "https://www.youtube.com/watch?v=2Mz_KYAyUo4",
+      "videoTitle": "Integral of Hyperbolic Functions",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.9.1",
@@ -1727,7 +1862,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=Gh48aOvWcxw",
+      "videoTitle": "L'hopital's rule",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.9.2",
@@ -1755,7 +1893,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 76
+      "finalRank": 76,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.9.3",
@@ -1783,7 +1924,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 77
+      "finalRank": 77,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "topic"
     },
     {
       "id": "6.9.4",
@@ -1811,7 +1955,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 4,
-      "finalRank": 66
+      "finalRank": 66,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.9.5",
@@ -1839,7 +1986,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 78
+      "finalRank": 78,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.9.6",
@@ -1867,7 +2017,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 3,
-      "finalRank": 40
+      "finalRank": 40,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.9.7",
@@ -1895,7 +2048,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 47
+      "finalRank": 47,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "6.9.8",
@@ -1923,7 +2079,10 @@
       "recentCount": 4,
       "distinctRecent": 4,
       "finalTier": 1,
-      "finalRank": 14
+      "finalRank": 14,
+      "videoUrl": "https://www.youtube.com/watch?v=thEnl_gCjXA",
+      "videoTitle": "L'hospital's Rule Indeterminate Forms, Limits at Infinity, Ln, Trig & Exponential Functions Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.1.1",
@@ -1951,7 +2110,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 60
+      "finalRank": 60,
+      "videoUrl": "https://www.youtube.com/watch?v=M_fWpxC2x8M",
+      "videoTitle": "Integral of lnx",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.1.2",
@@ -1979,7 +2141,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 2,
-      "finalRank": 25
+      "finalRank": 25,
+      "videoUrl": "https://www.youtube.com/watch?v=h0ClXW2GlDI",
+      "videoTitle": "Integral of lnx/x^2",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.1.3",
@@ -2007,7 +2172,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 48
+      "finalRank": 48,
+      "videoUrl": "https://www.youtube.com/watch?v=sWSLLO3DS1I",
+      "videoTitle": "Integration By Parts",
+      "videoMatchType": "topic"
     },
     {
       "id": "7.1.4",
@@ -2035,7 +2203,10 @@
       "recentCount": 3,
       "distinctRecent": 3,
       "finalTier": 1,
-      "finalRank": 16
+      "finalRank": 16,
+      "videoUrl": "https://www.youtube.com/watch?v=Yyic5aaXGaw",
+      "videoTitle": "Integration By Parts - Tabular Method",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.1.5",
@@ -2063,7 +2234,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 49
+      "finalRank": 49,
+      "videoUrl": "https://www.youtube.com/watch?v=t0PdG_aZLFg",
+      "videoTitle": "Integration By Parts - Integral of e^x Sinx Form",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.1.6",
@@ -2091,7 +2265,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 4,
-      "finalRank": 67
+      "finalRank": 67,
+      "videoUrl": "https://www.youtube.com/watch?v=r2zyTfXyYMc",
+      "videoTitle": "Integral of Sin(lnx)",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.2.1",
@@ -2119,7 +2296,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 1,
-      "finalRank": 8
+      "finalRank": 8,
+      "videoUrl": "https://www.youtube.com/watch?v=AaEip3kJ5Gc",
+      "videoTitle": "Integral of sin^3x",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.2.2",
@@ -2147,7 +2327,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=Qjq5Yg39ZAs",
+      "videoTitle": "Integral of cos^2x",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.2.3",
@@ -2175,7 +2358,10 @@
       "recentCount": 4,
       "distinctRecent": 4,
       "finalTier": 2,
-      "finalRank": 19
+      "finalRank": 19,
+      "videoUrl": "https://www.youtube.com/watch?v=3pXALn2ovIE",
+      "videoTitle": "Trigonometric Integrals",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.2.4",
@@ -2203,7 +2389,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 79
+      "finalRank": 79,
+      "videoUrl": "https://www.youtube.com/watch?v=3pXALn2ovIE",
+      "videoTitle": "Trigonometric Integrals",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.2.5",
@@ -2231,7 +2420,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 50
+      "finalRank": 50,
+      "videoUrl": "https://www.youtube.com/watch?v=FcNNM0jTC5g",
+      "videoTitle": "Integral of tan^2x",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.2.6",
@@ -2260,7 +2452,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 29
+      "finalRank": 29,
+      "videoUrl": "https://www.youtube.com/watch?v=3pXALn2ovIE",
+      "videoTitle": "Trigonometric Integrals",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.3.1",
@@ -2288,7 +2483,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 30
+      "finalRank": 30,
+      "videoUrl": "https://www.youtube.com/watch?v=ocgjfF2AboA",
+      "videoTitle": "Trigonometric Substitution",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.3.2",
@@ -2316,7 +2514,10 @@
       "recentCount": 4,
       "distinctRecent": 4,
       "finalTier": 1,
-      "finalRank": 10
+      "finalRank": 10,
+      "videoUrl": "https://www.youtube.com/watch?v=ocgjfF2AboA",
+      "videoTitle": "Trigonometric Substitution",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.3.3",
@@ -2344,7 +2545,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 51
+      "finalRank": 51,
+      "videoUrl": "https://www.youtube.com/watch?v=ocgjfF2AboA",
+      "videoTitle": "Trigonometric Substitution",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.3.4",
@@ -2372,7 +2576,10 @@
       "recentCount": 4,
       "distinctRecent": 4,
       "finalTier": 2,
-      "finalRank": 20
+      "finalRank": 20,
+      "videoUrl": "https://www.youtube.com/watch?v=vQerALNpNfo",
+      "videoTitle": "Integration of Rational Functions By Completing The Square - Calculus",
+      "videoMatchType": "topic"
     },
     {
       "id": "7.3.5",
@@ -2400,7 +2607,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 52
+      "finalRank": 52,
+      "videoUrl": "https://www.youtube.com/watch?v=ocgjfF2AboA",
+      "videoTitle": "Trigonometric Substitution",
+      "videoMatchType": "topic"
     },
     {
       "id": "7.4.1",
@@ -2428,7 +2638,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 61
+      "finalRank": 61,
+      "videoUrl": "https://www.youtube.com/watch?v=6rXByMcuAyI",
+      "videoTitle": "Integration By Partial Fractions",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.4.2",
@@ -2456,7 +2669,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 2,
-      "finalRank": 21
+      "finalRank": 21,
+      "videoUrl": "https://www.youtube.com/watch?v=6rXByMcuAyI",
+      "videoTitle": "Integration By Partial Fractions",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.4.3",
@@ -2484,7 +2700,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 53
+      "finalRank": 53,
+      "videoUrl": "https://www.youtube.com/watch?v=6rXByMcuAyI",
+      "videoTitle": "Integration By Partial Fractions",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.4.4",
@@ -2512,7 +2731,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 80
+      "finalRank": 80,
+      "videoUrl": "https://www.youtube.com/watch?v=QKkdYW77xNI",
+      "videoTitle": "Partial Fraction Decomposion",
+      "videoMatchType": "topic"
     },
     {
       "id": "7.4.5",
@@ -2540,7 +2762,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 2,
-      "finalRank": 26
+      "finalRank": 26,
+      "videoUrl": "https://www.youtube.com/watch?v=4yJmhZBB40w",
+      "videoTitle": "Integration of Rational Functions into Logarithms By Substitution & Long Division",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.5.1",
@@ -2568,7 +2793,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 31
+      "finalRank": 31,
+      "videoUrl": "https://www.youtube.com/watch?v=sdYdnpYn-1o",
+      "videoTitle": "How To Integrate Using U-Substitution",
+      "videoMatchType": "topic"
     },
     {
       "id": "7.5.2",
@@ -2596,7 +2824,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 81
+      "finalRank": 81,
+      "videoUrl": "https://www.youtube.com/watch?v=9XBL54j-3Eg",
+      "videoTitle": "Integral of e^sqrt(x)",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.5.3",
@@ -2624,7 +2855,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 82
+      "finalRank": 82,
+      "videoUrl": "https://www.youtube.com/watch?v=vEU25NlpaXA",
+      "videoTitle": "Right Triangle Trigonometry and Half Angle Identities & Formulas",
+      "videoMatchType": "topic"
     },
     {
       "id": "7.7.1",
@@ -2652,7 +2886,10 @@
       "recentCount": 4,
       "distinctRecent": 4,
       "finalTier": 1,
-      "finalRank": 3
+      "finalRank": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=ND9cEdfCFr0",
+      "videoTitle": "Improper Integrals - Convergence and Divergence - Calculus 2",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.7.2",
@@ -2680,7 +2917,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 3,
-      "finalRank": 41
+      "finalRank": 41,
+      "videoUrl": "https://www.youtube.com/watch?v=ND9cEdfCFr0",
+      "videoTitle": "Improper Integrals - Convergence and Divergence - Calculus 2",
+      "videoMatchType": "exact"
     },
     {
       "id": "7.7.3",
@@ -2708,7 +2948,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 0,
-      "finalRank": null
+      "finalRank": null,
+      "videoUrl": "https://www.youtube.com/watch?v=ND9cEdfCFr0",
+      "videoTitle": "Improper Integrals - Convergence and Divergence - Calculus 2",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.1.1",
@@ -2736,7 +2979,10 @@
       "recentCount": 5,
       "distinctRecent": 5,
       "finalTier": 1,
-      "finalRank": 2
+      "finalRank": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=kgg5Rspf1Js",
+      "videoTitle": "Area Between Two Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.1.2",
@@ -2764,7 +3010,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 1,
-      "finalRank": 18
+      "finalRank": 18,
+      "videoUrl": "https://www.youtube.com/watch?v=kgg5Rspf1Js",
+      "videoTitle": "Area Between Two Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.1.3",
@@ -2792,7 +3041,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 1,
-      "finalRank": 12
+      "finalRank": 12,
+      "videoUrl": "https://www.youtube.com/watch?v=JnuFCXYhuz4",
+      "videoTitle": "Finding The Area Bounded By Three Curves Using Definite Integrals - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.2.1",
@@ -2820,7 +3072,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 71
+      "finalRank": 71,
+      "videoUrl": "https://www.youtube.com/watch?v=SAHSVg7Jw_A",
+      "videoTitle": "Disk & Washer Method - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.2.2",
@@ -2848,7 +3103,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 1,
-      "finalRank": 7
+      "finalRank": 7,
+      "videoUrl": "https://www.youtube.com/watch?v=SAHSVg7Jw_A",
+      "videoTitle": "Disk & Washer Method - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.2.3",
@@ -2876,7 +3134,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 56
+      "finalRank": 56,
+      "videoUrl": "https://www.youtube.com/watch?v=SAHSVg7Jw_A",
+      "videoTitle": "Disk & Washer Method - Calculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.3.1",
@@ -2904,7 +3165,10 @@
       "recentCount": 6,
       "distinctRecent": 6,
       "finalTier": 1,
-      "finalRank": 5
+      "finalRank": 5,
+      "videoUrl": "https://www.youtube.com/watch?v=D5sT1br9soI",
+      "videoTitle": "Shell Method - Volume of Revolution",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.5.1",
@@ -2932,7 +3196,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 1,
-      "finalRank": 9
+      "finalRank": 9,
+      "videoUrl": "https://www.youtube.com/watch?v=DNDAwWIL5FY",
+      "videoTitle": "Arc Length Calculus Problems,",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.5.2",
@@ -2960,7 +3227,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 3,
-      "finalRank": 38
+      "finalRank": 38,
+      "videoUrl": "https://www.youtube.com/watch?v=lQM-0Nqs9Pg",
+      "videoTitle": "Surface Area of Revolution By Integration Explained, Calculus Problems, Integral Formula, Examples",
+      "videoMatchType": "exact"
     },
     {
       "id": "5.5.3",
@@ -2988,7 +3258,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 3,
-      "finalRank": 45
+      "finalRank": 45,
+      "videoUrl": "https://www.youtube.com/watch?v=lQM-0Nqs9Pg",
+      "videoTitle": "Surface Area of Revolution By Integration Explained, Calculus Problems, Integral Formula, Examples",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.1.1",
@@ -3016,7 +3289,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 83
+      "finalRank": 83,
+      "videoUrl": "https://www.youtube.com/watch?v=97pe-QlSGqA",
+      "videoTitle": "Parametric Equations Introduction, Eliminating The Paremeter t, Graphing Plane Curves, Precalculus",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.1.2",
@@ -3044,7 +3320,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 84
+      "finalRank": 84,
+      "videoUrl": "https://www.youtube.com/watch?v=vcZPjuG8GrM",
+      "videoTitle": "Tangent Lines of Parametric Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.2.1",
@@ -3072,7 +3351,10 @@
       "recentCount": 4,
       "distinctRecent": 4,
       "finalTier": 1,
-      "finalRank": 15
+      "finalRank": 15,
+      "videoUrl": "https://www.youtube.com/watch?v=X8N21DrWmjU",
+      "videoTitle": "Arc Length of Parametric Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.2.2",
@@ -3100,7 +3382,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 1,
-      "finalRank": 13
+      "finalRank": 13,
+      "videoUrl": "https://www.youtube.com/watch?v=USiKDtILhmc",
+      "videoTitle": "Surface Area of Revolution of Parametric Equations: X-axis & Y-axis",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.2.3",
@@ -3128,7 +3413,10 @@
       "recentCount": 2,
       "distinctRecent": 2,
       "finalTier": 3,
-      "finalRank": 42
+      "finalRank": 42,
+      "videoUrl": "https://www.youtube.com/watch?v=USiKDtILhmc",
+      "videoTitle": "Surface Area of Revolution of Parametric Equations: X-axis & Y-axis",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.3.1",
@@ -3156,7 +3444,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 3,
-      "finalRank": 62
+      "finalRank": 62,
+      "videoUrl": "https://www.youtube.com/watch?v=aSdaT62ndYE",
+      "videoTitle": "Polar Coordinates Basic Introduction, Conversion to Rectangular, How to Plot Points, Negative R Valu",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.3.2",
@@ -3184,7 +3475,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 85
+      "finalRank": 85,
+      "videoUrl": "https://www.youtube.com/watch?v=aSdaT62ndYE",
+      "videoTitle": "Polar Coordinates Basic Introduction, Conversion to Rectangular, How to Plot Points, Negative R Valu",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.3.3",
@@ -3212,7 +3506,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 86
+      "finalRank": 86,
+      "videoUrl": "https://www.youtube.com/watch?v=jO4lwddfeDA",
+      "videoTitle": "How To Graph Polar Equations",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.3.4",
@@ -3240,7 +3537,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 87
+      "finalRank": 87,
+      "videoUrl": "https://www.youtube.com/watch?v=EVemXHWbqWI",
+      "videoTitle": "Horizontal Tangent Lines & Vertical Tangent Lines In Polar Form",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.4.1",
@@ -3268,7 +3568,10 @@
       "recentCount": 1,
       "distinctRecent": 1,
       "finalTier": 2,
-      "finalRank": 32
+      "finalRank": 32,
+      "videoUrl": "https://www.youtube.com/watch?v=GQ6cDvY8K9g",
+      "videoTitle": "Finding Area In Polar Coordinates",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.4.2",
@@ -3296,7 +3599,10 @@
       "recentCount": 7,
       "distinctRecent": 7,
       "finalTier": 1,
-      "finalRank": 1
+      "finalRank": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=TwKxDApaxVo",
+      "videoTitle": "Finding Area Bounded By Two Polar Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.4.3",
@@ -3324,7 +3630,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 4,
-      "finalRank": 88
+      "finalRank": 88,
+      "videoUrl": "https://www.youtube.com/watch?v=bxswSV1utxg",
+      "videoTitle": "Arc Length of Polar Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.4.4",
@@ -3352,7 +3661,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 2,
-      "finalRank": 35
+      "finalRank": 35,
+      "videoUrl": "https://www.youtube.com/watch?v=n-Zg7WgRzjA",
+      "videoTitle": "Surface Area of Revolution of Polar Curves",
+      "videoMatchType": "exact"
     },
     {
       "id": "9.4.5",
@@ -3380,7 +3692,10 @@
       "recentCount": 0,
       "distinctRecent": 0,
       "finalTier": 2,
-      "finalRank": 36
+      "finalRank": 36,
+      "videoUrl": "https://www.youtube.com/watch?v=n-Zg7WgRzjA",
+      "videoTitle": "Surface Area of Revolution of Polar Curves",
+      "videoMatchType": "exact"
     }
   ],
   "questions": [

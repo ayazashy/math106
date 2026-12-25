@@ -52,6 +52,9 @@ export interface SkillData {
   distinctRecent: number;
   finalTier: 0 | 1 | 2 | 3 | 4;
   finalRank: number | null;
+  videoUrl?: string;
+  videoTitle?: string;
+  videoMatchType?: 'exact' | 'topic';
 }
 
 export interface QuestionData {
