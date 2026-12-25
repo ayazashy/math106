@@ -26,6 +26,7 @@ interface DashboardPageProps {
   onOpenSkill: (skillId: string, questionId?: string, modeOverride?: 'priority' | 'syllabus') => void;
   onOpenGlobalQueue: (queue: 'bookmarked' | 'hardOrReview') => void;
   onOpenTree: () => void;
+  onPlayVideo?: (skill: SkillData) => void;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
@@ -33,6 +34,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   onOpenSkill,
   onOpenGlobalQueue,
   onOpenTree,
+  onPlayVideo,
 }) => {
   const { state, setDashboardTarget } = useProgressStore();
   const t = getText(state.settings.lang);
@@ -527,6 +529,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         bySkillSolved={stats.bySkillSolved}
         bySkillTotal={stats.bySkillTotal}
         onOpenSkill={onOpenSkill}
+        onPlayVideo={onPlayVideo}
       />
 
       {/* 25-Section Mastery Grid */}

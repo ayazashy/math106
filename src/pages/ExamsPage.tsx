@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Award, Clock, ExternalLink, FileText, Play, PlayCircle, Search, Shuffle, X } from 'lucide-react';
-import type { MathDataset, QuestionData } from '../types';
+import { Award, Clock, FileText, Play, PlayCircle, Search, Shuffle, X } from 'lucide-react';
+import type { MathDataset, QuestionData, SkillData } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { DisplayFormula, MathText } from '../components/MathText';
@@ -10,6 +10,7 @@ import { useSavedWhiteboardIds } from '../utils/whiteboardStore';
 interface ExamsPageProps {
   dataset: MathDataset;
   onOpenSkill: (skillId: string) => void;
+  onPlayVideo?: (skill: SkillData) => void;
 }
 
 type DrillScope = 'tier1' | 'all_final' | 'mid1' | 'mid2' | 'apps' | 'hard_bookmarked';
@@ -29,7 +30,7 @@ function formatSeconds(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-export const ExamsPage: React.FC<ExamsPageProps> = ({ dataset, onOpenSkill }) => {
+export const ExamsPage: React.FC<ExamsPageProps> = ({ dataset, onOpenSkill, onPlayVideo }) => {
   const { state, addExamAttempt } = useProgressStore();
   const t = getText(state.settings.lang);
 
@@ -391,19 +392,17 @@ export const ExamsPage: React.FC<ExamsPageProps> = ({ dataset, onOpenSkill }) =>
                           <MathText text={sk.title} />
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
-                          {sk.videoUrl && (
-                            <a
-                              href={sk.videoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                          {sk.videoUrl && onPlayVideo && (
+                            <button
+                              type="button"
+                              onClick={() => onPlayVideo(sk)}
                               data-formula-video={sk.id}
                               title={`${sk.videoTitle ?? ''} - The Organic Chemistry Tutor`}
                               className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/70 px-2 py-0.5 text-[11px] font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
                             >
                               <PlayCircle className="h-3 w-3 shrink-0" />
                               <span>{t.study.videoWatchShort}</span>
-                              <ExternalLink className="h-2.5 w-2.5 shrink-0" />
-                            </a>
+                            </button>
                           )}
                           <button
                             type="button"

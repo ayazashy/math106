@@ -41,6 +41,18 @@ import {
 interface IntegrationTreePageProps {
   dataset: MathDataset;
   onOpenSkill: (skillId: string) => void;
+  onPlayVideo?: (skill: SkillData) => void;
+}
+
+function collectNodeSkillIds(node: TreeNode): string[] {
+  if (node.skillIds.length > 0) return node.skillIds;
+  const set = new Set<string>();
+  const walk = (cur: TreeNode) => {
+    for (const sid of cur.skillIds) set.add(sid);
+    for (const ch of cur.children ?? []) walk(ch);
+  };
+  walk(node);
+  return Array.from(set);
 }
 
 type TreeSubTab = 'tree' | 'finder' | 'quiz';
@@ -125,6 +137,7 @@ function shufflePick<T>(items: T[], count: number): T[] {
 export const IntegrationTreePage: React.FC<IntegrationTreePageProps> = ({
   dataset,
   onOpenSkill,
+  onPlayVideo,
 }) => {
   const { state } = useProgressStore();
   const lang = state.settings.lang;
@@ -406,49 +419,53 @@ export const IntegrationTreePage: React.FC<IntegrationTreePageProps> = ({
         )}
 
         {/* Linked archived MATH 106 skills */}
-        {node.skillIds.length > 0 && (
-          <div className="space-y-1.5 pt-1">
-            <div className="text-xs font-bold text-slate-600 dark:text-slate-400">
-              {tr.practiceSkills}
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {node.skillIds.map((sid) => {
-                const sk = skillById.get(sid);
-                return (
-                  <div key={sid} className="inline-flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onOpenSkill(sid)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-800 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-900"
-                    >
-                      <BookOpenCheck className="h-3.5 w-3.5 shrink-0" />
-                      <span dir="ltr" className="font-mono">
-                        {sid}
-                      </span>
-                      {sk && (
-                        <span dir="ltr" className="math-ltr hidden max-w-[220px] truncate opacity-90 sm:inline">
-                          · <MathText text={sk.title} />
-                        </span>
-                      )}
-                    </button>
-                    {sk?.videoUrl && (
-                      <a
-                        href={sk.videoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${sk.videoTitle ?? sid} - The Organic Chemistry Tutor`}
-                        title={`${sk.videoTitle ?? sid} - The Organic Chemistry Tutor`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 transition hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+        {(() => {
+          const linkedSkills = collectNodeSkillIds(node);
+          if (linkedSkills.length === 0) return null;
+          return (
+            <div className="space-y-1.5 pt-1">
+              <div className="text-xs font-bold text-slate-600 dark:text-slate-400">
+                {tr.practiceSkills}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {linkedSkills.map((sid) => {
+                  const sk = skillById.get(sid);
+                  return (
+                    <div key={sid} className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => onOpenSkill(sid)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal-800 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-900"
                       >
-                        <PlayCircle className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
-                );
-              })}
+                        <BookOpenCheck className="h-3.5 w-3.5 shrink-0" />
+                        <span dir="ltr" className="font-mono">
+                          {sid}
+                        </span>
+                        {sk && (
+                          <span dir="ltr" className="math-ltr hidden max-w-[220px] truncate opacity-90 sm:inline">
+                            · <MathText text={sk.title} />
+                          </span>
+                        )}
+                      </button>
+                      {sk?.videoUrl && (
+                        <button
+                          type="button"
+                          onClick={() => onPlayVideo?.(sk)}
+                          data-tree-video={sid}
+                          aria-label={`${sk.videoTitle ?? sid} - The Organic Chemistry Tutor`}
+                          title={`${sk.videoTitle ?? sid} - The Organic Chemistry Tutor`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 transition hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                        >
+                          <PlayCircle className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
       </div>
     );
   };

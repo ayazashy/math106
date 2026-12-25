@@ -6,8 +6,10 @@ import {
   ExternalLink,
   Filter,
   ListTree,
+  Maximize2,
   Menu,
   PlayCircle,
+  Search,
   X,
 } from 'lucide-react';
 import type { MathDataset, Scope, SkillData, SkillStatus } from '../types';
@@ -15,6 +17,7 @@ import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { DisplayFormula, MathText } from '../components/MathText';
 import { QuestionCard } from '../components/QuestionCard';
+import { BuiltInVideoFrame } from '../components/BuiltInVideoPlayer';
 import { useSavedWhiteboardIds } from '../utils/whiteboardStore';
 
 type QFilter = 'all' | 'finalOnly' | 'recentOnly' | 'unsolved' | 'bookmarked' | 'hardOrReview';
@@ -26,6 +29,7 @@ interface StudyPageProps {
   globalQueueMode: 'bookmarked' | 'hardOrReview' | null;
   onClearGlobalQueue: () => void;
   focusQuestionId?: string | null;
+  onPlayVideo?: (skill: SkillData) => void;
 }
 
 export const StudyPage: React.FC<StudyPageProps> = ({
@@ -35,6 +39,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   globalQueueMode,
   onClearGlobalQueue,
   focusQuestionId,
+  onPlayVideo,
 }) => {
   const {
     state,
@@ -47,8 +52,10 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   const t = getText(state.settings.lang);
 
   const [scopeFilter, setScopeFilter] = useState<'all' | Scope>('all');
+  const [skillSearch, setSkillSearch] = useState('');
   const [qFilter, setQFilter] = useState<QFilter>('all');
-  const [skillTab, setSkillTab] = useState<'formulas' | 'tariq' | 'notes'>('formulas');
+  const [skillTab, setSkillTab] = useState<'formulas' | 'tariq' | 'video' | 'notes'>('formulas');
+  const [inlineVideoOpen, setInlineVideoOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const savedBoardIds = useSavedWhiteboardIds();
 
@@ -72,6 +79,10 @@ export const StudyPage: React.FC<StudyPageProps> = ({
     }
   }, [focusQuestionId, activeSkill.id]);
 
+  useEffect(() => {
+    setInlineVideoOpen(false);
+  }, [activeSkill.id]);
+
   // Solved counts map
   const skillSolvedMap = useMemo(() => {
     const map: Record<string, number> = {};
@@ -83,9 +94,20 @@ export const StudyPage: React.FC<StudyPageProps> = ({
     return map;
   }, [dataset.questions, state.questionProgress]);
 
+  const matchesSkillFilter = (s: SkillData) => {
+    if (scopeFilter !== 'all' && s.scope !== scopeFilter) return false;
+    const q = skillSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      s.id.toLowerCase().includes(q) ||
+      s.section.toLowerCase().includes(q) ||
+      s.title.toLowerCase().includes(q)
+    );
+  };
+
   // Filtered sidebar skill lists
   const priorityGrouped = useMemo(() => {
-    const scoped = dataset.skills.filter((s) => scopeFilter === 'all' || s.scope === scopeFilter);
+    const scoped = dataset.skills.filter(matchesSkillFilter);
     const tiers: { tier: number; title: string; items: SkillData[] }[] = [
       { tier: 1, title: `Tier 1 (≥ 5 Final Qs)`, items: [] },
       { tier: 2, title: `Tier 2 (3–4 Final Qs)`, items: [] },
@@ -103,7 +125,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
       }
     }
     return tiers.filter((g) => g.items.length > 0);
-  }, [dataset.skills, scopeFilter]);
+  }, [dataset.skills, scopeFilter, skillSearch]);
 
   const syllabusGrouped = useMemo(() => {
     return dataset.sections
@@ -112,9 +134,10 @@ export const StudyPage: React.FC<StudyPageProps> = ({
         section: sec,
         items: sec.skillIds
           .map((id) => dataset.skills.find((s) => s.id === id)!)
-          .filter(Boolean),
-      }));
-  }, [dataset.sections, dataset.skills, scopeFilter]);
+          .filter((s) => Boolean(s) && matchesSkillFilter(s)),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [dataset.sections, dataset.skills, scopeFilter, skillSearch]);
 
   // Questions to show (either global queue or current skill's questions)
   const visibleQuestions = useMemo(() => {
@@ -251,9 +274,43 @@ export const StudyPage: React.FC<StudyPageProps> = ({
         ))}
       </div>
 
+      {/* Skill Search */}
+      <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800">
+        <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+        <input
+          value={skillSearch}
+          onChange={(e) => setSkillSearch(e.target.value)}
+          placeholder={t.study.skillsSearchPlaceholder}
+          className="w-full bg-transparent text-xs outline-none dark:text-white"
+        />
+        {skillSearch && (
+          <button
+            type="button"
+            onClick={() => setSkillSearch('')}
+            className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
+
       {/* Skill List */}
-      <div className="max-h-[68vh] space-y-3 overflow-y-auto pe-1">
-        {studyMode === 'priority'
+      <div className="max-h-[64vh] space-y-3 overflow-y-auto pe-1">
+        {(studyMode === 'priority' ? priorityGrouped.length : syllabusGrouped.length) === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500 dark:border-slate-700">
+            <div>{t.study.noSkillsMatch}</div>
+            <button
+              type="button"
+              onClick={() => {
+                setScopeFilter('all');
+                setSkillSearch('');
+              }}
+              className="mt-2 rounded-lg bg-teal-800 px-3 py-1 font-bold text-white"
+            >
+              {t.study.resetSkillsFilter}
+            </button>
+          </div>
+        ) : studyMode === 'priority'
           ? priorityGrouped.map((grp) => (
               <div key={grp.tier} className="space-y-1">
                 <div
@@ -377,45 +434,90 @@ export const StudyPage: React.FC<StudyPageProps> = ({
               />
 
               {activeSkill.videoUrl && (
-                <a
-                  href={activeSkill.videoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-skill-video={activeSkill.id}
-                  className="mt-3 flex flex-col gap-2 rounded-xl border border-rose-200/80 bg-white/95 px-3 py-2 text-xs shadow-sm transition hover:border-rose-400 hover:bg-rose-50/40 dark:border-rose-900/60 dark:bg-slate-900/90 dark:hover:border-rose-700 dark:hover:bg-rose-950/30 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white sm:mt-0">
-                      <PlayCircle className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-bold text-rose-700 dark:text-rose-400">
-                          The Organic Chemistry Tutor
-                        </span>
-                        {activeSkill.videoMatchType && (
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                            {activeSkill.videoMatchType === 'exact'
-                              ? t.study.videoMatchExact
-                              : t.study.videoMatchTopic}
+                <div className="mt-3 space-y-2.5">
+                  <div
+                    data-skill-video={activeSkill.id}
+                    className="flex flex-col gap-2 rounded-xl border border-rose-200/80 bg-white/95 px-3 py-2 text-xs shadow-sm dark:border-rose-900/60 dark:bg-slate-900/90 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white sm:mt-0">
+                        <PlayCircle className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-bold text-rose-700 dark:text-rose-400">
+                            The Organic Chemistry Tutor
                           </span>
+                          {activeSkill.videoMatchType && (
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                              {activeSkill.videoMatchType === 'exact'
+                                ? t.study.videoMatchExact
+                                : t.study.videoMatchTopic}
+                            </span>
+                          )}
+                        </div>
+                        {activeSkill.videoTitle && (
+                          <div
+                            dir="ltr"
+                            className="math-ltr break-words font-medium text-slate-800 dark:text-slate-200"
+                          >
+                            {activeSkill.videoTitle}
+                          </div>
                         )}
                       </div>
-                      {activeSkill.videoTitle && (
-                        <div
-                          dir="ltr"
-                          className="math-ltr break-words font-medium text-slate-800 dark:text-slate-200"
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        data-skill-video-toggle={activeSkill.id}
+                        onClick={() => {
+                          if (skillTab === 'video') {
+                            setSkillTab('formulas');
+                            setInlineVideoOpen(false);
+                          } else {
+                            setInlineVideoOpen((v) => !v);
+                          }
+                        }}
+                        className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-bold transition ${
+                          inlineVideoOpen || skillTab === 'video'
+                            ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900'
+                            : 'bg-rose-600 text-white hover:bg-rose-700'
+                        }`}
+                      >
+                        <PlayCircle className="h-3.5 w-3.5" />
+                        <span>
+                          {inlineVideoOpen || skillTab === 'video'
+                            ? t.study.videoHideBtn
+                            : t.study.videoWatchBtn}
+                        </span>
+                      </button>
+                      {onPlayVideo && (
+                        <button
+                          type="button"
+                          onClick={() => onPlayVideo(activeSkill)}
+                          title={t.study.videoPopoutBtn}
+                          aria-label={t.study.videoPopoutBtn}
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                         >
-                          {activeSkill.videoTitle}
-                        </div>
+                          <Maximize2 className="h-3.5 w-3.5" />
+                        </button>
                       )}
+                      <a
+                        href={activeSkill.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="YouTube"
+                        aria-label="YouTube"
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2 py-1.5 font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
                     </div>
                   </div>
-                  <span className="inline-flex shrink-0 items-center self-start gap-1 rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 sm:self-auto">
-                    <span>{t.study.videoWatchBtn}</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </span>
-                </a>
+                  {inlineVideoOpen && skillTab !== 'video' && (
+                    <BuiltInVideoFrame skill={activeSkill} lang={state.settings.lang} autoplay={true} />
+                  )}
+                </div>
               )}
             </div>
 
@@ -425,6 +527,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 [
                   ['formulas', t.study.tabFormulas, <ListTree className="h-4 w-4" />],
                   ['tariq', t.study.tabTariq, <BookOpen className="h-4 w-4" />],
+                  ['video', t.study.tabVideo, <PlayCircle className="h-4 w-4" />],
                   ['notes', t.study.tabNotes, <CheckSquare className="h-4 w-4" />],
                 ] as const
               ).map(([tabKey, tabLbl, icon]) => (
@@ -544,6 +647,18 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                     </div>
                     <MathText text={activeSkill.commonPitfalls} block className="text-sm text-amber-950 dark:text-amber-200" />
                   </div>
+                </div>
+              )}
+
+              {skillTab === 'video' && (
+                <div className="space-y-3">
+                  {activeSkill.videoUrl ? (
+                    <BuiltInVideoFrame skill={activeSkill} lang={state.settings.lang} />
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+                      {t.study.noSkillsMatch}
+                    </div>
+                  )}
                 </div>
               )}
 

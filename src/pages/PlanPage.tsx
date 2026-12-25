@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, CheckCircle2, Plus, RefreshCw, SkipForward, Trash2 } from 'lucide-react';
-import type { MathDataset } from '../types';
+import { Calendar, CheckCircle2, PlayCircle, Plus, RefreshCw, SkipForward, Trash2 } from 'lucide-react';
+import type { MathDataset, SkillData } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { addDaysIso, generateAutoPlan, todayIsoDate } from '../utils/planGenerator';
@@ -9,9 +9,10 @@ import { MathText } from '../components/MathText';
 interface PlanPageProps {
   dataset: MathDataset;
   onOpenSkill: (skillId: string) => void;
+  onPlayVideo?: (skill: SkillData) => void;
 }
 
-export const PlanPage: React.FC<PlanPageProps> = ({ dataset, onOpenSkill }) => {
+export const PlanPage: React.FC<PlanPageProps> = ({ dataset, onOpenSkill, onPlayVideo }) => {
   const {
     state,
     setAutoPlan,
@@ -253,13 +254,26 @@ export const PlanPage: React.FC<PlanPageProps> = ({ dataset, onOpenSkill }) => {
                                   <MathText text={sk.title} />
                                 </div>
                               </label>
-                              <button
-                                type="button"
-                                onClick={() => onOpenSkill(sk.id)}
-                                className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 font-bold text-teal-800 hover:bg-teal-100 dark:bg-slate-800 dark:text-teal-300"
-                              >
-                                {t.plan.openSkill}
-                              </button>
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                {sk.videoUrl && onPlayVideo && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onPlayVideo(sk)}
+                                    title={`${sk.videoTitle ?? ''} - The Organic Chemistry Tutor`}
+                                    aria-label={`${sk.videoTitle ?? sk.id} - The Organic Chemistry Tutor`}
+                                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                                  >
+                                    <PlayCircle className="h-3.5 w-3.5" />
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenSkill(sk.id)}
+                                  className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 font-bold text-teal-800 hover:bg-teal-100 dark:bg-slate-800 dark:text-teal-300"
+                                >
+                                  {t.plan.openSkill}
+                                </button>
+                              </div>
                             </div>
                           );
                         })}
@@ -394,13 +408,26 @@ export const PlanPage: React.FC<PlanPageProps> = ({ dataset, onOpenSkill }) => {
                               <MathText text={sk.title} />
                             </span>
                           </label>
-                          <button
-                            type="button"
-                            onClick={() => onOpenSkill(sk.id)}
-                            className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-teal-800 hover:bg-teal-100 dark:bg-slate-800 dark:text-teal-300"
-                          >
-                            {t.plan.openSkill}
-                          </button>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {sk.videoUrl && onPlayVideo && (
+                              <button
+                                type="button"
+                                onClick={() => onPlayVideo(sk)}
+                                title={`${sk.videoTitle ?? ''} - The Organic Chemistry Tutor`}
+                                aria-label={`${sk.videoTitle ?? sk.id} - The Organic Chemistry Tutor`}
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                              >
+                                <PlayCircle className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => onOpenSkill(sk.id)}
+                              className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-teal-800 hover:bg-teal-100 dark:bg-slate-800 dark:text-teal-300"
+                            >
+                              {t.plan.openSkill}
+                            </button>
+                          </div>
                         </div>
                       );
                     })}

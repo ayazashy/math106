@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Award, Search } from 'lucide-react';
-import type { MathDataset, Scope } from '../types';
+import { Award, PlayCircle, Search } from 'lucide-react';
+import type { MathDataset, Scope, SkillData } from '../types';
 import { getText } from '../i18n';
 import { useProgressStore } from '../store/useProgressStore';
 import { MathText } from './MathText';
@@ -10,6 +10,7 @@ interface FinalPriorityTablesProps {
   bySkillSolved: Record<string, number>;
   bySkillTotal?: Record<string, number>;
   onOpenSkill: (skillId: string, questionId?: string, modeOverride?: 'priority' | 'syllabus') => void;
+  onPlayVideo?: (skill: SkillData) => void;
 }
 
 type TierFilter = 'all_final' | 1 | 2 | 3 | 4 | 0;
@@ -19,6 +20,7 @@ export const FinalPriorityTables: React.FC<FinalPriorityTablesProps> = ({
   bySkillSolved,
   bySkillTotal,
   onOpenSkill,
+  onPlayVideo,
 }) => {
   const { state } = useProgressStore();
   const t = getText(state.settings.lang);
@@ -349,13 +351,27 @@ export const FinalPriorityTables: React.FC<FinalPriorityTablesProps> = ({
                       {targetTot > 0 ? `${solved}/${targetTot}` : '—'}
                     </td>
                     <td className="px-2 py-2 text-center">
-                      <button
-                        type="button"
-                        onClick={() => onOpenSkill(sk.id, undefined, 'priority')}
-                        className="whitespace-nowrap rounded-lg bg-teal-800 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-900"
-                      >
-                        {t.plan.openSkill}
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        {sk.videoUrl && onPlayVideo && (
+                          <button
+                            type="button"
+                            onClick={() => onPlayVideo(sk)}
+                            data-table-video={sk.id}
+                            title={`${sk.videoTitle ?? ''} - The Organic Chemistry Tutor`}
+                            aria-label={`${sk.videoTitle ?? sk.id} - The Organic Chemistry Tutor`}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                          >
+                            <PlayCircle className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onOpenSkill(sk.id, undefined, 'priority')}
+                          className="whitespace-nowrap rounded-lg bg-teal-800 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-900"
+                        >
+                          {t.plan.openSkill}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

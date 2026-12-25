@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import type { ActiveTab, MathDataset } from './types';
+import type { ActiveTab, MathDataset, SkillData } from './types';
 import { trackEvent } from './utils/analytics';
 import { ProgressProvider, useProgressStore } from './store/useProgressStore';
 import { TopBar } from './components/TopBar';
 import { NavShell } from './components/NavShell';
 import { SearchModal } from './components/SearchModal';
 import { BackupModal } from './components/BackupModal';
+import { SkillVideoModal } from './components/BuiltInVideoPlayer';
 import { Footer } from './components/Footer';
 import { DashboardPage } from './pages/DashboardPage';
 import { StudyPage } from './pages/StudyPage';
@@ -24,6 +25,7 @@ const AppInner: React.FC<{ dataset: MathDataset }> = ({ dataset }) => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [activeVideoSkill, setActiveVideoSkill] = useState<SkillData | null>(null);
 
   useEffect(() => {
     trackEvent('page_view', { tab: activeTab, course: 'math106' });
@@ -85,6 +87,7 @@ const AppInner: React.FC<{ dataset: MathDataset }> = ({ dataset }) => {
             onOpenSkill={handleOpenSkill}
             onOpenGlobalQueue={handleOpenQueue}
             onOpenTree={() => setActiveTab('tree')}
+            onPlayVideo={(sk) => setActiveVideoSkill(sk)}
           />
         )}
         {activeTab === 'study' && (
@@ -98,16 +101,29 @@ const AppInner: React.FC<{ dataset: MathDataset }> = ({ dataset }) => {
             globalQueueMode={globalQueueMode}
             onClearGlobalQueue={() => setGlobalQueueMode(null)}
             focusQuestionId={focusQuestionId}
+            onPlayVideo={(sk) => setActiveVideoSkill(sk)}
           />
         )}
         {activeTab === 'tree' && (
-          <IntegrationTreePage dataset={dataset} onOpenSkill={(sid) => handleOpenSkill(sid)} />
+          <IntegrationTreePage
+            dataset={dataset}
+            onOpenSkill={(sid) => handleOpenSkill(sid)}
+            onPlayVideo={(sk) => setActiveVideoSkill(sk)}
+          />
         )}
         {activeTab === 'plan' && (
-          <PlanPage dataset={dataset} onOpenSkill={(sid) => handleOpenSkill(sid)} />
+          <PlanPage
+            dataset={dataset}
+            onOpenSkill={(sid) => handleOpenSkill(sid)}
+            onPlayVideo={(sk) => setActiveVideoSkill(sk)}
+          />
         )}
         {activeTab === 'exams' && (
-          <ExamsPage dataset={dataset} onOpenSkill={(sid) => handleOpenSkill(sid)} />
+          <ExamsPage
+            dataset={dataset}
+            onOpenSkill={(sid) => handleOpenSkill(sid)}
+            onPlayVideo={(sk) => setActiveVideoSkill(sk)}
+          />
         )}
       </NavShell>
 
@@ -118,9 +134,17 @@ const AppInner: React.FC<{ dataset: MathDataset }> = ({ dataset }) => {
         dataset={dataset}
         onClose={() => setSearchOpen(false)}
         onJumpToSkill={(sid, qid) => handleOpenSkill(sid, qid)}
+        onPlayVideo={(sk) => setActiveVideoSkill(sk)}
       />
 
       <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />
+
+      <SkillVideoModal
+        skill={activeVideoSkill}
+        lang={state.settings.lang}
+        onClose={() => setActiveVideoSkill(null)}
+        onOpenSkill={(sid) => handleOpenSkill(sid)}
+      />
     </div>
   );
 };
@@ -130,7 +154,7 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/math106.json`)
+    fetch(`${import.meta.env.BASE_URL}data/math106.json?v=20261225b`, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<MathDataset>;
